@@ -4,7 +4,7 @@
 
 using GenericCharacterTables: UPoly, UPolyFrac, GenericCyclo, GenericCycloFrac,
   CharTable, Parameters, classsum, charsum, ennola, lead_sign, ennola_dual,
-  parameter_exceptions, var_index
+  ennola_info, parameter_exceptions, var_index
 
 transport(p::UPoly, vals) = parent(vals[1])(evaluate(p, vals))
 transport(p::UPolyFrac, vals) = transport(numerator(p), vals)//transport(denominator(p), vals)
@@ -119,6 +119,13 @@ end
     @test all(h[chi][c] == g[chi][c] for chi in 1:8, c in 1:8)
     @test h.classsums == g.classsums
     @test h.classinfo == g.classinfo
+  end
+
+  @testset "info" begin
+    R, (q,) = universal_polynomial_ring(QQ, [:q]; cached=false)
+    info = Any["A_2(q) + A_2(q^2) + A_1(q^3)", q - 1]
+    @test ennola_info(info) == Any["^2A_2(q) + A_2(q^2) + A_1(q^3)", q + 1]
+    @test ennola_info(ennola_info(info)) == info
   end
 
   available = generic_character_table()
