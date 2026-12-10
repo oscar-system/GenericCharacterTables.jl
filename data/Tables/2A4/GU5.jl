@@ -10132,7 +10132,7 @@ information = raw"""The generic character table of $\mathrm{GU}_5(q)$.
 - CHEVIE table of a group of Dynkin type ^2A_4(q)
 
 - This table is computed by programs of the "RootDatum" system
-  written by Frank Luebeck.
+  written by Frank Lübeck.
 
 - More precisely the table corresponds to a series of groups of
   Lie type, given by the complete root datum:
