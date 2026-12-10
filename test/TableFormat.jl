@@ -3,7 +3,8 @@
 # which shows when a value is printed.
 
 import GenericCharacterTables:
-  loadtab, load_table_data, ExprReader, read_poly, read_fraction, read_value
+  loadtab, load_table_data, ExprReader, read_poly, read_fraction, read_value,
+  SumContext, parse_sum, check_sum, run_sum
 
 const TABLE_DIR = joinpath(pkgdir(GenericCharacterTables), "data", "Tables")
 
@@ -56,15 +57,33 @@ end
     r = ExprReader(R, Dict("q" => q, "i" => i))
 
     @test read_poly(r, "1//2*q^2 - (q - 1) * (q + 1)") == 1//2 * q^2 - (q - 1) * (q + 1)
+    @test read_poly(r, "2*-q") == -2 * q
     @test read_value(r, S, "q^2 + 1 - q*E(4)^(i) + E(3)") == q^2 + 1 - q * E(4)^i + E(3)
+    @test read_value(r, S, "E(4) + 1") == E(4) + 1
     @test iszero(read_value(r, S, "0"))
 
     # fractions are not cancelled
     @test raw_fraction(read_fraction(r, "(2*i)//(2*q - 2)")) == ("2*i", "2*q - 2")
+    @test raw_fraction(read_fraction(r, "q - 1")) == ("q - 1", "1")
     @test raw_terms(read_value(r, S, "E(2*q - 2)^(2*i)")) == [("2*i", "2*q - 2", "1")]
 
     @test_throws ErrorException read_value(r, S, "j*E(4)")
     @test_throws ErrorException read_poly(r, "q +")
+  end
+
+  @testset "Sums" begin
+    S, E, q = generic_cyclotomic_ring()
+    R = base_ring(S)
+    i = param(S, :i)
+    ctx = SumContext(R, Dict(:q => q, :i => i), Dict{Symbol,Vector{Any}}())
+    tt = E(4)^i
+
+    body = parse_sum("evaluate(tt, [i], R.([2 * i]))")
+    check_sum(ctx, body, "test")
+    @test run_sum(ctx, body, tt) == E(4)^(2 * i)
+
+    @test_throws ErrorException check_sum(ctx, parse_sum("tt[1]"), "test")
+    @test_throws ErrorException check_sum(ctx, parse_sum("foo(tt)"), "test")
   end
 
   # name => (character types to check norms of, pairs to check scalar products of)
