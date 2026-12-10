@@ -15,7 +15,6 @@ const ENNOLA_NESUM = :GenericCharacterTables_ennola_nesum
 ennola_nesum_active() = get(task_local_storage(), ENNOLA_NESUM, false)::Bool
 
 ennola(x::UPoly) = evaluate(x, [1], [-gen(parent(x), 1)])
-ennola(x::UPolyFrac) = evaluate(x, [1], [-gen(parent(numerator(x)), 1)])
 ennola(x::GenericCyclo) = evaluate(x, [1], [-gen(base_ring(parent(x)), 1)])
 ennola(x::GenericCycloFrac) = evaluate(x, [1], [-gen(base_ring(parent(x.numerator)), 1)])
 
@@ -70,7 +69,6 @@ struct EnnolaSum <: Function
   f::Function
 end
 
-ennola_sum(::Nothing) = nothing
 ennola_sum(f::Function) = EnnolaSum(f)
 ennola_sum(f::EnnolaSum) = f.f
 
