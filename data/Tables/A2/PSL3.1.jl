@@ -172,8 +172,8 @@ table = GenericCyclo[[
   S(0),
   S(0),
   -(
-    S(1; exponent=(3 * n * a) * 1//R((q^2 - 1))) +
-    S(1; exponent=(3 * n * a * q) * 1//R((q^2 - 1)))
+    S(1; exponent=(-3 * n * a) * 1//R((q^2 - 1))) +
+    S(1; exponent=(-3 * n * a * q) * 1//R((q^2 - 1)))
   ),
   S(0)] [
   ((q - 1)^2 * (q + 1)) * S(1),
@@ -338,7 +338,7 @@ classparams = [
     [((a) * 1//((q - 1) * 1//3)), ((b) * 1//((q - 1) * 1//3)), ((a - b) * 1//(q - 1))],
   ),
   Parameters([Parameter(a, (q^2 - 1))], [((a) * 1//(q + 1))]),
-  Parameters([Parameter(a, (q^2 + q + 1))]),
+  Parameters([Parameter(a, (q^2 + q + 1))], [((a) * 1//((q^2 + q + 1) * 1//3))]),
 ]
 
 charparams = [
@@ -355,7 +355,7 @@ charparams = [
     [((3 * n - m) * 1//(q - 1)), ((m) * 1//(q - 1)), ((3 * n - 2 * m) * 1//(q - 1))],
   ),
   Parameters([Parameter(n, (q^2 - 1) * 1//3)], [((n) * 1//(q + 1))]),
-  Parameters([Parameter(n, (q^2 + q - 2) * 1//3)]),
+  Parameters([Parameter(n, (q^2 + q + 1) * 1//3)], [((n) * 1//((q^2 + q + 1) * 1//3))]),
 ]
 
 classparamindex = var_index.([a, b])
@@ -367,6 +367,22 @@ information = raw"""The generic character table of $\mathrm{PSL}_3(q)$,
   $q$ not congruent to $1$ modulo $3$.)
 
 - The table was first computed in [SF73](@cite).
+
+- Correction to [SF73](@cite), Table 2: for $\mathrm{PSL}_3(q)$,
+  $\chi_{rt}^{(u)}(C_7^{(k)})$ is $-(\eta^{-3uk} + \eta^{-3uqk})$, not
+  $-(\eta^{3uk} + \eta^{3uqk})$. The CHEVIE table has the printed value; here it is
+  corrected in character type 10 on class type 10.
+
+- Correction to the CHEVIE table: the parameter $n$ of character type 11 runs modulo
+  $(q^2 + q + 1)/3$, not $(q^2 + q - 2)/3$. Class type 11 excludes $a$ and character
+  type 11 excludes $n$ divisible by $(q^2 + q + 1)/3$; CHEVIE lists no exceptions.
+
+- Correction to [SF73](@cite), Table 2: $\chi_{q^3}(C_2)$ is $0$, not $q$. Character
+  type 3 on class type 2 has the correct value, as does the CHEVIE table.
+
+- Correction to [SF73](@cite), Section 7: $\gamma_2$ in $B_{uk}$ of Table 2 has order
+  $(q^2 + q + 1)/3$, so it is $\gamma^3$, not $\gamma_1^{r'}$. Character type 11 on class
+  type 11 has the correct value, as does the CHEVIE table.
 
 - The table was constructed by Jochen Gruber from the generic character
   table of $\mathrm{SL}_3(q)$, $q$ congruent to $1$ modulo $3$.
