@@ -677,15 +677,15 @@ function restore_exponent(
 end
 
 # Return the entry of `R.exponents` for the value of `g`, adding an empty one
-# for a new value.
+# for a new value. It stores a copy: the caller may change `g` in place.
 function exponent_entry!(R::GenericCycloRing, g::UPolyFrac)
   data = get(R.exponents_by_id, g, nothing)
   data === nothing || return data
   data = get(R.exponents, g, nothing)
   data === nothing || return data
-  data = ExponentData(g)
-  R.exponents[g] = data
-  R.exponents_by_id[g] = data
+  data = ExponentData(deepcopy(g))
+  R.exponents[data.exponent] = data
+  R.exponents_by_id[data.exponent] = data
   return data
 end
 
@@ -785,8 +785,7 @@ end
 
 function evaluate(x::GenericCyclo, vars::Vector{Int64}, vals::Vector{<:RingElement})
   # Checked here because polynomials free of `vars` are not evaluated below.
-  length(vars) == length(vals) || error("Numbers of variables and values do not match")
-  @req allunique(vars) "Variables not unique"
+  check_substitution(vars, vals)
 
   R = parent(x)
   polys = UPoly[base_ring(R)(v) for v in vals]
@@ -800,9 +799,18 @@ function evaluate(x::GenericCyclo, vars::Vector{Int64}, vals::Vector{<:RingEleme
   return simplify_summands(R, summands_dict(f))
 end
 
-# Return a number identifying the substitution of `vals` for `vars` in `R`.
+# Throw the errors of the generic `evaluate`, which `substitute` does not.
+function check_substitution(vars::Vector{Int64}, vals::Vector{<:RingElement})
+  length(vars) == length(vals) || error("Numbers of variables and values do not match")
+  @req allunique(vars) "Variables not unique"
+end
+
+# Return a number identifying the substitution of `vals` for `vars` in `R`. As
+# in `exponent_entry!`, the memo stores copies.
 function substitution_id!(R::GenericCycloRing, vars::Vector{Int64}, vals::Vector{UPoly})
-  return get!(R.substitutions, (copy(vars), vals), length(R.substitutions) + 1)
+  id = get(R.substitutions, (vars, vals), nothing)
+  id === nothing || return id
+  return R.substitutions[(copy(vars), deepcopy(vals))] = length(R.substitutions) + 1
 end
 
 # Return the stored exponent equal to `evaluate_exponent(g, vars, vals)`, where
