@@ -232,6 +232,45 @@ end
   end
 end
 
+@testset "Sp4.1 class and character names" begin
+  g = generic_character_table("Sp4.1")
+  S = g.ring
+  q0 = first(parameters(g))
+  k, l = parameter(g, "k"), parameter(g, "l")
+  q = q0^2
+  character(name) = findfirst(c -> info(c)[3] == name, g[:])
+  class(name) = findfirst(c -> info(g, c)[3] == name, 1:number_of_conjugacy_class_types(g))
+
+  # Srinivasan's ε and ε' with (sq)^(1/2) = q0*E(16)^((q-1)^2)
+  s = S(1; exponent=(q - 1)//4)
+  ε1 = -1//2 * (1 + s * S(q0; exponent=(q - 1)^2//16))
+  ε2 = -1 - ε1
+
+  # Srinivasan's values on A21 and A41 ([Sri68], pp. 519-523) tell the characters of a
+  # pair apart, and A41 from A42.
+  for (name, A21, A41) in [
+    ("-xi_21(k)", -1//2 * (1 + q) - q * (1 - q) * ε1, ε2),
+    ("xi'_21(k)", 1//2 * (1 - q) + q * (1 - q) * ε1, -ε2),
+    ("xi_41(k)", 1//2 * (1 + q) - q * (1 + q) * ε1, -ε1),
+    ("-xi'_41(k)", -1//2 * (1 - q) + q * (1 + q) * ε1, ε1),
+    ("-Phi_1", -1//2 * (1 - q)^2 + q * ε1, ε1),
+    ("-Phi_3", -1//2 * q * (1 - q) + q^2 * ε1, S(0)),
+    ("Phi_5", 1//2 * (1 + q)^2 + q * ε2, -ε1),
+    ("Phi_7", 1//2 * q * (1 + q) + q^2 * ε2, S(0)),
+    ("theta_1", -q^2 * ε1, S(0)),
+    ("theta_3", 1//2 * (1 + q) + q * ε1, -ε2),
+    ("-theta_5", q^2 * ε1, S(0)),
+    ("-theta_7", -1//2 * (1 - q) + q * ε1, ε1),
+  ]
+    i = character(name)
+    @test i !== nothing && g[i, class("A21")] == A21 && g[i, class("A41")] == A41
+  end
+
+  # D23 = -D21, and -chi_5(k,l) has central character (-1)^(k + l)
+  sign(x) = S(1; exponent=x//2)
+  @test g[character("-chi_5(k,l)"), class("D21")] == -(1 - q) * sign(l) - (1 + q) * sign(k)
+end
+
 @testset "linear_combination" begin
   g = generic_character_table("GL2")
   h = linear_combination([1, 1], [g[1], g[1]])
