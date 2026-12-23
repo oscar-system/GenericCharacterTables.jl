@@ -113,8 +113,8 @@ function nesum(a::GenericCyclo, var::Int64, lower::Int64, upper::Union{Int64,UPo
   return sum
 end
 
-# Whether `E(1)^e` is one for all integer values of the parameters, that is,
-# whether `e` is a polynomial with integer coefficients.
+# Whether `e` is a polynomial with integer coefficients, so that `E(1)^e` is one
+# for all integer values of the parameters. The converse fails: `i*(i+1)//2`.
 is_integral_exponent(e::UPolyFrac) =
   isone(denominator(e)) && has_integer_coefficients(numerator(e))
 
