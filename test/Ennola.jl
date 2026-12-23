@@ -58,6 +58,34 @@ function renaming(d::CharTable, s::CharTable, c::Int, chi::Int, perm, convention
   return vals
 end
 
+# Whether `exceptions` exclude the parameters `vals` of the variables `vars` at
+# q = q0.
+function is_excluded(exceptions, vars, vals, q0)
+  return any(exceptions) do e
+    R = parent(numerator(e))
+    point = fill(QQ(0), ngens(R))
+    point[1] = QQ(q0)
+    point[var_index.(vars)] .= vals
+    is_integral(evaluate(numerator(e), point)//evaluate(denominator(e), point))
+  end
+end
+
+# The two sides may list different but equivalent exceptions, so compare which
+# parameters they exclude at q = q0.
+function same_exceptions(
+  s::Parameters, d::Parameters, convention::Symbol, is_class::Bool, q0::Int
+)
+  pairs = paired_parameters(s, d)
+  signs = [parameter_sign(convention, m, is_class) for (_, _, m) in pairs]
+  ranges = map(pairs) do (_, _, m)
+    0:(Int(ZZ(evaluate(m, [QQ(q0); fill(QQ(0), ngens(parent(m)) - 1)]))) - 1)
+  end
+  return all(Iterators.product(ranges...)) do vals
+    is_excluded(s.exceptions, first.(pairs), signs .* vals, q0) ==
+    is_excluded(d.exceptions, getindex.(pairs, 2), vals, q0)
+  end
+end
+
 # `swap` maps stored type indices to derived ones; the Levi factors of the
 # types in `reordered` are listed in the opposite order. `max_sums` is the
 # largest n for which the sums of all entries are compared.
@@ -88,6 +116,15 @@ function compare_ennola_dual(g::CharTable, s::CharTable, n::Int, convention::Sym
   @test all(
     string(d[perm[chi]].info) == string(s[chi].info) for chi in 1:nchi if !(chi in reordered)
   ) broken = n == 5
+
+  for q0 in (2, 3)
+    @test all(
+      same_exceptions(s.classparams[c], d.classparams[perm[c]], convention, true, q0) for c in 1:nc
+    )
+    @test all(
+      same_exceptions(s[chi].params, d[perm[chi]].params, convention, false, q0) for chi in 1:nchi
+    )
+  end
 
   if n <= 5
     @test all(
@@ -128,10 +165,8 @@ end
     @test ennola_info(ennola_info(info)) == info
   end
 
-  available = generic_character_table()
   for (n, convention) in [(2, :chevie), (3, :chevie), (4, :luebeck), (5, :luebeck), (6, :luebeck)]
     gl, gu = "GL$n", "GU$n"
-    gl in available && gu in available || continue
     @testset "$gl -> $gu" begin
       g = generic_character_table(gl)
       s = generic_character_table(gu)
