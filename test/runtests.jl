@@ -88,6 +88,38 @@ end
   @test E(3)^(1//2) == E(6)
 end
 
+@testset "Memoized exponents and substitutions" begin
+  S, E, q = generic_cyclotomic_ring()
+  i, j, k = params(S, [:i, :j, :k])
+  R = base_ring(S)
+
+  # changing an exponent in place must not affect the cyclotomics made from it
+  g = i//(q - 1)
+  a = S(Dict(g => R(1)))
+  b = S(Dict(i//(q - 1) => R(1)))
+  add!(g, g, j//(q - 1))
+  @test string(a) == string(b) == "E(q - 1)^i"
+
+  # nor a value the results of substituting it
+  shift = 5000 * k
+  for n in 1:2000
+    v = j + n
+    evaluate(a, [i], [v])
+    add!(v, v, shift)
+  end
+  @test all(1:2000) do n
+    evaluate(a, [i], [j + n + shift]) == S(Dict((j + n + shift)//(q - 1) => R(1)))
+  end
+
+  # parameter exceptions reject the same invalid arguments as cyclotomics
+  exceptions = GenericCharacterTables.parameter_exceptions()
+  GenericCharacterTables.add_exception!(exceptions, i//(q - 1))
+  x, y = GenericCharacterTables.var_index.([i, j])
+  @test_throws ErrorException evaluate(exceptions, [x], [j, k])
+  @test_throws ErrorException evaluate(exceptions, [x, y], [k])
+  @test_throws ArgumentError evaluate(exceptions, [x, x], [j, k])
+end
+
 @testset "Shifts" begin
   g = generic_character_table("GL2")
   a = GenericCharacterTables.shift_class_parameters(g, g[1, 1], 1)

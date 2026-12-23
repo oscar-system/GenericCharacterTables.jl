@@ -109,9 +109,10 @@ end
 # evaluate
 
 function evaluate(x::ParameterExceptions, vars::Vector{Int64}, vals::Vector{<:RingElement})
+  check_substitution(vars, vals)
   exceptions = parameter_exceptions()
   for exception in x
-    add_exception!(exceptions, evaluate(exception, vars, vals))
+    add_exception!(exceptions, evaluate_exponent(exception, vars, vals))
   end
   return exceptions
 end
