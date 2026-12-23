@@ -661,6 +661,7 @@ function emit(c::Conversion, io::IO)
 
   information = assignment(c.statements, "Information$(c.id)")
   lines = information === nothing ? String[] : [line.text for line in information.args]
+  lines = replace.(lines, "Luebeck" => "Lübeck")  # ASCII in the source
 
   ## Header
   println(io, "# Converted from the CHEVIE3 Maple table `$(c.name)` ($(c.id))")
