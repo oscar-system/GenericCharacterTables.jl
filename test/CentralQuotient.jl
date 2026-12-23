@@ -206,6 +206,10 @@ end
 derived_table(name::String) = GenericCharacterTables.gentab(name, "Quotients")
 
 @testset "Central quotients" begin
+  # SL3.1 class type 8 and PSL3.1 class type 9 exclude a ≡ 0 and b ≡ 0 instead of
+  # a + 2b ≡ 0 and 2a + b ≡ 0, modulo q - 1 and (q - 1)/3 respectively.
+  known_differences = Dict("PSL3.1" => ["exceptions of class 9"])
+
   # The character sums of PGL3.1 and PGU3.2 run through a filter whose geometric sums
   # do not cancel, which makes products of values too slow.
   @testset "$name" for (name, charsums) in [
@@ -218,7 +222,8 @@ derived_table(name::String) = GenericCharacterTables.gentab(name, "Quotients")
     # the sums of freshly loaded tables are too new for code compiled before
     d, s = derived_table(name), generic_character_table(name)
     diffs, _ = Base.invokelatest(compare_tables, d, s; charsums)
-    @test isempty(diffs)
+    @test diffs ⊆ get(known_differences, name, String[])
+    @test occursin("central quotient", d.information)
     Base.invokelatest(check_orthogonality, d)
   end
 

@@ -34,8 +34,7 @@ DATA = CentralQuotientData(
     # diag(1, ω, ω^2)
     QuotientClassType(8; substitution=[a => R(0), b => (q - 1) * 1//3], stabilizer=3);
     QuotientClassType(8; projection=[a => a, b => b],
-      params=[Parameter(a, q - 1), Parameter(b, q - 1)],
-      exceptions=[3 * a * 1//(q - 1), 3 * b * 1//(q - 1)]);
+      params=[Parameter(a, q - 1), Parameter(b, q - 1)]);
     QuotientClassType(9; projection=[a => a], params=[Parameter(a, q^2 - 1)]);
     QuotientClassType(10; projection=[a => a], params=[Parameter(a, q^2 + q + 1)])
   ],

@@ -280,7 +280,10 @@ function central_quotient(t::CharTable, data::CentralQuotientData; check::Bool=t
 
   classinfo = [k.info === nothing ? t.classinfo[k.parent] : k.info for k in classes]
   charinfo = [c.info === nothing ? info(t[c.parent]) : c.info for c in chars]
-  information = isempty(data.information) ? t.information : data.information
+  information = data.information
+  if isempty(information)
+    information = "The generic character table of a central quotient of the group of `$(t.importname)`, derived from that table."
+  end
   return CharTable(divexact(order(t), Zorder), table, classinfo, classlength, charinfo,
     chardegree, classsums, charsums, t.classparamindex, t.charparamindex, classparams,
     charparams, S, information, data.name)
