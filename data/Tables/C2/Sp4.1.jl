@@ -2577,15 +2577,25 @@ information = raw"""The generic character table of $\mathrm{Sp}_4(q)$, $q$ odd.
 
 - The table was first computed in [Sri68](@cite).
 
-- The table in the cited paper contains misprints. [Prz82](@cite) corrects some of
-  them (Appendix II there) but has errors at $\xi'_{41}$ on $D_1$, $\Phi_3$ on $C_{21}$
-  and $\Phi_7$ on $B_3$. The value of $\theta_1$ on $A_1$ and the representatives of
-  $A_{41}$ and $A_{42}$ are misprinted in [Sri68](@cite); [Dab06](@cite) gives correct
-  ones, but its change to $\xi'_{21}$ is wrong.
+- Correction to [Sri68](@cite), pp. 517-524: 38 values of $\xi_{21}$, $\xi'_{21}$,
+  $\xi_{41}$, $\xi'_{41}$, $\Phi_1$, $\Phi_3$, $\Phi_5$ and $\Phi_7$ on the classes $B_3$ to
+  $B_9$, $C_1$, $C_{21}$, $C_3$ and $C_{41}$ hold only for odd $i$ and $j$, because $-1$ is
+  printed for $(-1)^i$ or $(-1)^j$. For example, $\xi_{21}(B_5(i,j))$ is
+  $(-1)^j\beta_{ik}$, not $-\beta_{ik}$. [Prz82](@cite), Appendix II, lists and corrects
+  these values, but has the wrong sign for $\Phi_7(B_3(i,j)) = (-1)^i + (-1)^j$. It also has
+  the wrong sign for $\Phi_3(C_{21}(i)) = \tilde\varepsilon'$, which [Sri68](@cite) has right.
 
-- The table was checked against the character tables of $\mathrm{Sp}_4(3)$ and
-  $\mathrm{Sp}_4(5)$ in GAP and against an unpublished table by F. Lübeck based on
-  [Prz82](@cite).
+- Correction to [Sri68](@cite), p. 522, and [Prz82](@cite), p. 310: $\xi'_{41}(D_1)$ is
+  $\frac{1}{2}(1 - q^2)((-1)^k - (-1)^t)$ with $t = (q - 1)/2$. Both have $(1 - q)^2$ in
+  place of $1 - q^2$.
+
+- Correction to [Sri68](@cite), p. 523: $\theta_1(A_1)$ is $\frac{1}{2}q^2(1 + q^2)$, not
+  $\frac{1}{2}q^2(1 + q)^2$.
+
+- Correction to [Sri68](@cite), p. 489: the representatives of $A_{41}$, $A'_{41}$,
+  $A_{42}$ and $A'_{42}$ lack the entry in position $(1, 4)$, which equals the one in
+  position $(1, 2)$. See [Dab06](@cite), Table 1. Table 2 there lists $\xi'_{22}$ under the
+  name $\xi'_{21}$.
 
 - The names for the class and character types used in [Sri68](@cite) can be found as
   3rd component of the list returned by the `info` functions. Example:
