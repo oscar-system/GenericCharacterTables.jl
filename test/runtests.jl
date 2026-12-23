@@ -41,6 +41,11 @@ end
   g = evaluate(a//f, [1, 2], [2, 6//5])
   @test isone(g)
 
+  # invalid arguments are rejected even if none of the variables occurs
+  @test_throws ErrorException evaluate(S(j), [i], [j, j])
+  @test_throws ErrorException evaluate(S(j), [i, q], [j])
+  @test_throws ArgumentError evaluate(S(j), [i, i], [j, j])
+
   @test iszero(S(0)//S(2))
   @test iszero(zero(S(1)//S(1)))
   @test isone(one(S(0)//S(1)))

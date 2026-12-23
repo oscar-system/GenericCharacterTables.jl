@@ -670,6 +670,10 @@ end
 # evaluate
 
 function evaluate(x::GenericCyclo, vars::Vector{Int64}, vals::Vector{<:RingElement})
+  # Checked here because polynomials free of `vars` are not evaluated below.
+  length(vars) == length(vals) || error("Numbers of variables and values do not match")
+  @req allunique(vars) "Variables not unique"
+
   f = Dict{UPolyFrac,UPoly}()
   for (key, value) in x.f
     new_key = evaluate_exponent(key, vars, vals)
