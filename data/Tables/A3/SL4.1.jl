@@ -5545,34 +5545,31 @@ charparams = [
   Parameters([Parameter(k1, R(4))], [((k1) * 1//R(4)), ((k1) * 1//R(2))]),
 ]
 
-# Exceptions of the Maple source left out above, each a set of conditions
-# [coefficients..., modulus] that hold simultaneously:
-#   character type 28, [k1, k2, k3]: [[-1, 1, 0, q - 1], [0, -1, 1, q - 1], [0, 0, -1, 1 * 1//4 * q - 1 * 1//4]]
-#   character type 28, [k1, k2, k3]: [[-1, 0, 1, q - 1], [0, -2, -1, q - 1], [0, 1, 0, 1 * 1//4 * q - 1 * 1//4]]
-#   character type 28, [k1, k2, k3]: [[-1, 0, 1, q - 1], [0, -1, -1, 1 * 1//2 * q - 1 * 1//2]]
-#   character type 28, [k1, k2, k3]: [[-1, 1, 1, q - 1], [0, -3, -2, q - 1], [0, -1, -1, 1 * 1//4 * q - 1 * 1//4]]
-#   character type 28, [k1, k2, k3]: [[1, 0, 1, q - 1], [0, 0, 1, 1 * 1//2 * q - 1 * 1//2]]
-#   character type 28, [k1, k2, k3]: [[-1, 0, -1, q - 1], [0, -1, 0, 1 * 1//2 * q - 1 * 1//2]]
-#   character type 29, [k1, k2]: [[1 * 1//2 * q + 1 * 1//2, -1 * 1//2 * q + 1 * 1//2, 1 * 1//2 * q^2 - 1 * 1//2], [-1 * 1//2 * q - 1 * 1//2, -1, 1 * 1//2 * q^2 - 1 * 1//2], [0, 1, 1 * 1//4 * q^2 - 1 * 1//4]]
-#   character type 29, [k1, k2]: [[1 * 1//2 * q + 1 * 1//2, 1 * 1//2 * q - 1 * 1//2, 1 * 1//2 * q^2 - 1 * 1//2], [1, 0, 1 * 1//2 * q - 1 * 1//2]]
-#   character type 30, [k1, k2]: [[q - 1, -q + 2, q^2 - 1], [q - 1, -1, q^2 - 1], [-2, 0, 1 * 1//2 * q + 1 * 1//2]]
-#   character type 30, [k1, k2]: [[2, -1, q + 1], [-1 * 1//2 * q + 1 * 1//2, -1, 1 * 1//2 * q^2 - 1 * 1//2], [0, 1, 1 * 1//4 * q^2 - 1 * 1//4]]
-#   character type 30, [k1, k2]: [[2, -1, q + 1], [-q + 1, -1, 1 * 1//2 * q^2 - 1 * 1//2]]
-#   character type 30, [k1, k2]: [[2 * q - 2, -q + 2, q^2 - 1], [-2 * q + 2, -3, q^2 - 1], [-q + 1, -1, 1 * 1//4 * q^2 - 1 * 1//4]]
-#   character type 30, [k1, k2]: [[0, 1, q + 1], [1, 0, 1 * 1//2 * q + 1 * 1//2]]
-#   character type 30, [k1, k2]: [[0, -1, q + 1], [0, -1, 1 * 1//2 * q^2 - 1 * 1//2]]
-#   character type 32, [k1]: [[-1 * 1//2 * q^2 - 1 * 1//4 * q - 1 * 1//4, 1 * 1//4 * q^3 + 1 * 1//4 * q^2 + 1 * 1//4 * q + 1 * 1//4], [1 * 1//4 * q^2 + 1 * 1//4 * q + 1 * 1//2, 1 * 1//4 * q^3 + 1 * 1//4 * q^2 + 1 * 1//4 * q + 1 * 1//4], [-1, 1 * 1//4 * q^3 + 1 * 1//4 * q^2 + 1 * 1//4 * q + 1 * 1//4]]
-#   character type 32, [k1]: [[-1 * 1//2 * q + 1 * 1//2, 1 * 1//2 * q^2 + 1 * 1//2], [q, 1 * 1//2 * q^2 + 1 * 1//2]]
-#   character type 33, [k1, k2]: [[0, 0, 1], [1 * 1//4 * q - 1 * 1//4, -1, 1 * 1//2 * q - 1 * 1//2], [0, 1, 1 * 1//4 * q - 1 * 1//4]]
-#   character type 34, [k1, k2]: [[0, 0, 1], [1 * 1//4 * q - 1 * 1//4, -1, 1 * 1//2 * q - 1 * 1//2], [0, 1, 1 * 1//4 * q - 1 * 1//4]]
-#   character type 35, [k1]: [[0, 1], [1 * 1//2 * q - 3 * 1//2, q - 1], [1, 1 * 1//2 * q - 1 * 1//2]]
-#   character type 36, [k1]: [[0, 1], [1 * 1//2 * q - 3 * 1//2, q - 1], [1, 1 * 1//2 * q - 1 * 1//2]]
-#   character type 37, [k1]: [[0, 1], [1 * 1//4 * q - 1 * 1//4, 1 * 1//2 * q + 1 * 1//2], [1, 1 * 1//2 * q + 1 * 1//2]]
-#   character type 38, [k1]: [[0, 1], [1 * 1//4 * q - 1 * 1//4, 1 * 1//2 * q + 1 * 1//2], [1, 1 * 1//2 * q + 1 * 1//2]]
-#   character type 39, [k1, k2]: [[0, 0, 1], [1 * 1//2 * q + 1 * 1//2, -2, q + 1], [0, 2, 1 * 1//2 * q + 1 * 1//2]]
-#   character type 40, [k1, k2]: [[0, 0, 1], [1 * 1//2 * q + 1 * 1//2, -2, q + 1], [0, 2, 1 * 1//2 * q + 1 * 1//2]]
-#   character type 41, [k1, k2]: [[0, 0, 1], [1 * 1//4 * q - 1 * 1//4, -1, 1 * 1//2 * q - 1 * 1//2], [0, 1, 1 * 1//4 * q - 1 * 1//4]]
-#   character type 42, [k1, k2]: [[0, 0, 1], [1 * 1//4 * q - 1 * 1//4, -1, 1 * 1//2 * q - 1 * 1//2], [0, 1, 1 * 1//4 * q - 1 * 1//4]]
+# Exceptions of the Maple source that `Parameters` cannot express, so the
+# types above wrongly include the parameter values at which all
+# expressions of one of these lines are integers.
+#   character type 28: ((-k1 + k2) * 1//(q - 1)), ((-k2 + k3) * 1//(q - 1)), ((-k3) * 1//(1 * 1//4 * q - 1 * 1//4))
+#   character type 28: ((-k1 + k3) * 1//(q - 1)), ((-2*k2 - k3) * 1//(q - 1)), ((k2) * 1//(1 * 1//4 * q - 1 * 1//4))
+#   character type 28: ((-k1 + k3) * 1//(q - 1)), ((-k2 - k3) * 1//(1 * 1//2 * q - 1 * 1//2))
+#   character type 28: ((-k1 + k2 + k3) * 1//(q - 1)), ((-3*k2 - 2*k3) * 1//(q - 1)), ((-k2 - k3) * 1//(1 * 1//4 * q - 1 * 1//4))
+#   character type 28: ((k1 + k3) * 1//(q - 1)), ((k3) * 1//(1 * 1//2 * q - 1 * 1//2))
+#   character type 28: ((-k1 - k3) * 1//(q - 1)), ((-k2) * 1//(1 * 1//2 * q - 1 * 1//2))
+#   character type 29: ((1//2*k1*q + 1//2*k1 - 1//2*k2*q + 1//2*k2) * 1//(1 * 1//2 * q^2 - 1 * 1//2)), ((-1//2*k1*q - 1//2*k1 - k2) * 1//(1 * 1//2 * q^2 - 1 * 1//2)), ((k2) * 1//(1 * 1//4 * q^2 - 1 * 1//4))
+#   character type 29: ((1//2*k1*q + 1//2*k1 + 1//2*k2*q - 1//2*k2) * 1//(1 * 1//2 * q^2 - 1 * 1//2)), ((k1) * 1//(1 * 1//2 * q - 1 * 1//2))
+#   character type 30: ((k1*q - k1 - k2*q + 2*k2) * 1//(q^2 - 1)), ((k1*q - k1 - k2) * 1//(q^2 - 1)), ((-2*k1) * 1//(1 * 1//2 * q + 1 * 1//2))
+#   character type 30: ((2*k1 - k2) * 1//(q + 1)), ((-1//2*k1*q + 1//2*k1 - k2) * 1//(1 * 1//2 * q^2 - 1 * 1//2)), ((k2) * 1//(1 * 1//4 * q^2 - 1 * 1//4))
+#   character type 30: ((2*k1 - k2) * 1//(q + 1)), ((-k1*q + k1 - k2) * 1//(1 * 1//2 * q^2 - 1 * 1//2))
+#   character type 30: ((2*k1*q - 2*k1 - k2*q + 2*k2) * 1//(q^2 - 1)), ((-2*k1*q + 2*k1 - 3*k2) * 1//(q^2 - 1)), ((-k1*q + k1 - k2) * 1//(1 * 1//4 * q^2 - 1 * 1//4))
+#   character type 30: ((k2) * 1//(q + 1)), ((k1) * 1//(1 * 1//2 * q + 1 * 1//2))
+#   character type 30: ((-k2) * 1//(q + 1)), ((-k2) * 1//(1 * 1//2 * q^2 - 1 * 1//2))
+#   character type 32: ((-1//2*k1*q^2 - 1//4*k1*q - 1//4*k1) * 1//(1 * 1//4 * q^3 + 1 * 1//4 * q^2 + 1 * 1//4 * q + 1 * 1//4)), ((1//4*k1*q^2 + 1//4*k1*q + 1//2*k1) * 1//(1 * 1//4 * q^3 + 1 * 1//4 * q^2 + 1 * 1//4 * q + 1 * 1//4)), ((-k1) * 1//(1 * 1//4 * q^3 + 1 * 1//4 * q^2 + 1 * 1//4 * q + 1 * 1//4))
+#   character type 32: ((-1//2*k1*q + 1//2*k1) * 1//(1 * 1//2 * q^2 + 1 * 1//2)), ((k1*q) * 1//(1 * 1//2 * q^2 + 1 * 1//2))
+#   character type 33: ((1//4*k1*q - 1//4*k1 - k2) * 1//(1 * 1//2 * q - 1 * 1//2)), ((k2) * 1//(1 * 1//4 * q - 1 * 1//4))
+#   character type 34: ((1//4*k1*q - 1//4*k1 - k2) * 1//(1 * 1//2 * q - 1 * 1//2)), ((k2) * 1//(1 * 1//4 * q - 1 * 1//4))
+#   character type 37: ((1//4*k1*q - 1//4*k1) * 1//(1 * 1//2 * q + 1 * 1//2)), ((k1) * 1//(1 * 1//2 * q + 1 * 1//2))
+#   character type 38: ((1//4*k1*q - 1//4*k1) * 1//(1 * 1//2 * q + 1 * 1//2)), ((k1) * 1//(1 * 1//2 * q + 1 * 1//2))
+#   character type 41: ((1//4*k1*q - 1//4*k1 - k2) * 1//(1 * 1//2 * q - 1 * 1//2)), ((k2) * 1//(1 * 1//4 * q - 1 * 1//4))
+#   character type 42: ((1//4*k1*q - 1//4*k1 - k2) * 1//(1 * 1//2 * q - 1 * 1//2)), ((k2) * 1//(1 * 1//4 * q - 1 * 1//4))
 
 classparamindex = var_index.([i1, i2, i3])
 charparamindex = var_index.([k1, k2, k3])
@@ -5586,13 +5583,21 @@ information = raw"""The generic character table of $\mathrm{SL}_4(q)$,
   almost characters are numbered as in his table, which [Rot21](@cite)
   follows.
 - [Rot21](@cite), Tables 15 to 19, gives the differences between the two
-  constituents of each almost character of norm 2. In Tables 18 and 19 the
-  signs of the values on the classes 19 and 20 are reversed here.
-- An almost character of norm 4 is the sum of four characters. Off the
-  regular unipotent classes they follow from the differences of norm 2 at
-  a parameter that Table 17 or 19 excludes; on the regular unipotent
-  classes, from their multiplicities in the Gelfand-Graev characters,
-  Table 10 of [Rot21](@cite).
+  constituents of each almost character of norm 2.
+- An almost character of norm 4 is, up to sign, the sum of four characters.
+  Off the regular unipotent classes they follow from the differences of
+  norm 2 at a parameter that Table 17 or 19 excludes; on the regular
+  unipotent classes, from their multiplicities in the Gelfand-Graev
+  characters, Table 10 of [Rot21](@cite).
+
+- Correction to [Rot21](@cite), Tables 18 and 19: the values on $c_{19}$ and
+  $c_{20}$ have the opposite sign. Character types 37 to 40 on class types 19
+  and 20 have the correct values.
+
+- The table does not exclude every parameter value it should: character types
+  28 to 30, 32 to 34, 37, 38, 41 and 42 are reducible at some values of their
+  parameters at which several conditions hold at once. The source file lists
+  these conditions.
 """
 
 TABLE = CharTable(order, permutedims(table), classinfo, classlength, charinfo, chardegree,
