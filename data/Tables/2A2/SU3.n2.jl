@@ -258,7 +258,7 @@ charparamindex = var_index.([m, n])
 
 information = raw"""The generic character table of $\mathrm{SU}_3(q)$,
   $q$ not congruent to $2$ modulo $3$
-  (See `SU3.2` for the generic character table of $\mathrm{SL}_3(q)$,
+  (See `SU3.2` for the generic character table of $\mathrm{SU}_3(q)$,
   $q$ congruent to $2$ modulo $3$.)
 
 - Note:
@@ -272,8 +272,14 @@ information = raw"""The generic character table of $\mathrm{SU}_3(q)$,
 
 - Correction to [SF73](@cite), Table 1a: for $\mathrm{SU}_3(q)$ the representative of
   $C_8^{(k)}$ has the eigenvalues $\tau^k$, $\tau^{-kq}$, $\tau^{kq^2}$, not $\tau^k$,
-  $\tau^{kq}$, $\tau^{kq^2}$, whose product is $\tau^{2kq}$, not $1$. Class type 8 uses
-  the correct ones, as does the CHEVIE table.
+  $\tau^{kq}$, $\tau^{kq^2}$, whose product is $\tau^{2kq}$, not $1$. The values on
+  class type 8 use the correct ones, as do those of the CHEVIE table.
+
+- Correction to [SF73](@cite), Table 2: for $q$ congruent to $1$ modulo $3$, the
+  exponents of $\chi_{rt}^{(u)}$ on $C_4^{(k)}$, $C_5^{(k)}$ and $C_7^{(k)}$ contain $uk$,
+  not $3uk$, since multiplication by $3$ does not permute $u$ modulo $q^2 - 1$.
+  Character type 7 on class types 4, 5 and 7 has the correct values, as does the
+  CHEVIE table.
 
 - Correction to the CHEVIE table: class type 6 also excludes $a + 2b \equiv 0$ and
   $2a + b \equiv 0$ modulo $q + 1$, and character type 6 also excludes $n \equiv 0$ and

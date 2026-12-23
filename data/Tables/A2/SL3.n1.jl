@@ -269,6 +269,11 @@ information = raw"""The generic character table of $\mathrm{SL}_3(q)$,
   type 7 has the correct value, as does the CHEVIE table `SL3.n1`. The CHEVIE tables
   `PSL3.n1` and `PGL3.n1`, which here are this table, have the printed value.
 
+- Correction to [SF73](@cite), Table 2: for $q$ congruent to $2$ modulo $3$, the
+  exponents of $\chi_{rt}^{(u)}$ on $C_4^{(k)}$, $C_5^{(k)}$ and $C_7^{(k)}$ contain $uk$,
+  not $3uk$, since multiplication by $3$ does not permute $u$ modulo $q^2 - 1$.
+  Character type 7 on class types 4, 5 and 7 contains $uk$, as do the CHEVIE tables.
+
 - Correction to the CHEVIE table: class type 6 also excludes $a + 2b \equiv 0$ and
   $2a + b \equiv 0$ modulo $q - 1$, and character type 6 also excludes $n \equiv 0$ and
   $m \equiv 0$. CHEVIE excludes only $a \equiv b$ and $n \equiv m$.

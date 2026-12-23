@@ -429,7 +429,7 @@ charparamindex = var_index.([m, n])
 
 information = raw"""The generic character table of $\mathrm{SU}_3(q)$,
   $q$ congruent to $2$ modulo $3$
-  (See `SU3.n2` for the generic character table of $\mathrm{SL}_3(q)$,
+  (See `SU3.n2` for the generic character table of $\mathrm{SU}_3(q)$,
   $q$ not congruent to $2$ modulo $3$.)
 
 - The table was first computed in [SF73](@cite).
@@ -451,8 +451,8 @@ information = raw"""The generic character table of $\mathrm{SU}_3(q)$,
 
 - Correction to [SF73](@cite), Table 1a: for $\mathrm{SU}_3(q)$ the representative of
   $C_8^{(k)}$ has the eigenvalues $\tau^k$, $\tau^{-kq}$, $\tau^{kq^2}$, not $\tau^k$,
-  $\tau^{kq}$, $\tau^{kq^2}$, whose product is $\tau^{2kq}$, not $1$. Class type 10 uses
-  the correct ones, as does the CHEVIE table.
+  $\tau^{kq}$, $\tau^{kq^2}$, whose product is $\tau^{2kq}$, not $1$. The values on
+  class type 10 use the correct ones, as do those of the CHEVIE table.
 
 - Correction to the CHEVIE table: class type 8 excludes $a \equiv b$, $a + 2b \equiv 0$
   and $2a + b \equiv 0$ modulo $q + 1$, as does [SF73](@cite), Table 1a. CHEVIE has
